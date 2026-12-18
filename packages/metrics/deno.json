@@ -7,6 +7,6 @@
     "@green-tea/core": "npm:@green-tea/core@^26.11.0-rc.2"
   },
   "publish": {
-    "include": ["src", "README.md", "CHANGELOG.md", "deno.json"]
+    "include": ["src", "grafana", "README.md", "CHANGELOG.md", "deno.json"]
   }
 }

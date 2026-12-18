@@ -1,10 +1,13 @@
 import type { Plugin } from '@green-tea/core';
 
 import { Metrics } from './collector.ts';
+import { MESH_EVENTS } from './mesh.ts';
 import type { MetricsOptions } from './types.ts';
 
 export { Metrics } from './collector.ts';
 export { prometheus } from './prometheus.ts';
+export { MeshMetrics } from './mesh.ts';
+export type { MeshRpcSeries, MeshSnapshot } from './mesh.ts';
 export type { MetricsOptions, MetricsSnapshot, Series } from './types.ts';
 
 /**
@@ -36,6 +39,13 @@ export function metrics(options: MetricsOptions = {}): Plugin {
     mount({ bus, scope }) {
       bus.on('request:end', (payload) => collector.observeEnd(payload));
       bus.on('request:failed', (payload) => collector.observeFailure(payload));
+
+      // `mesh:rpc`, `mesh:degraded` and `mesh:restored` are newer than the core in devDependencies,
+      // whose event union does not list them yet; against that core they simply never fire. The cast
+      // goes once the dependency moves past 26.11.0-rc.2.
+      for (const event of MESH_EVENTS) {
+        bus.on(event as Parameters<typeof bus.on>[0], (payload) => collector.mesh.observe(event, payload));
+      }
 
       scope.add({
         kind: 'provider',

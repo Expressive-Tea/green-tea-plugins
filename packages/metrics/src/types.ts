@@ -1,3 +1,5 @@
+import type { MeshSnapshot } from './mesh.ts';
+
 /** One labelled series and its accumulated value. */
 export interface Series {
   route: string;
@@ -11,6 +13,8 @@ export interface MetricsSnapshot {
   requests: Series[];
   errors: Series[];
   duration: Array<{ route: string; method: string; sum: number; count: number }>;
+  /** The `mesh:*` series; all empty in an app without mesh. */
+  mesh: MeshSnapshot;
 }
 
 export interface MetricsOptions {

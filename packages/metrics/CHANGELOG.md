@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Mesh series (core #109).** In an app with mesh, the scrape carries `green_tea_mesh_rpc_total`
+  (by side, peer, step or route, and outcome), `green_tea_mesh_rpc_duration_seconds`,
+  `green_tea_mesh_link_up`, `green_tea_mesh_teacups`, `green_tea_mesh_degraded`,
+  `green_tea_mesh_boot_retries_total` and `green_tea_mesh_route_changes_total`, all read from
+  `mesh:*` events. Every label is bounded by configuration. An app without mesh scrapes exactly as
+  before. `MetricsSnapshot` gains `mesh`.
+- **`grafana/mesh.json`**, a Grafana dashboard for those series, published with the package.
+
 ## [26.11.0-rc.2] - 2026-11-23
 
 ### Changed
