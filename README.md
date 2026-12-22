@@ -27,18 +27,18 @@ That works under every package manager: `jsr add` writes one line to `.npmrc` an
 `npm.jsr.io`, so the import stays `@green-tea/jwt` and nothing in your code mentions JSR. A plain
 `npm i @green-tea/jwt` will **not** work — these packages are not on npmjs.org.
 
-| Package | What it does |
-|---|---|
-| [`@green-tea/jwt`](packages/jwt) | Loads signing keys at boot and publishes a sign/verify registry |
+| Package                                        | What it does                                                           |
+| ---------------------------------------------- | ---------------------------------------------------------------------- |
+| [`@green-tea/jwt`](packages/jwt)               | Loads signing keys at boot and publishes a sign/verify registry        |
 | [`@green-tea/rate-limit`](packages/rate-limit) | A per-request limiter with a branded `429` and a swept in-memory store |
-| [`@green-tea/metrics`](packages/metrics) | Counts the lifecycle stream and renders the Prometheus text format |
+| [`@green-tea/metrics`](packages/metrics)       | Counts the lifecycle stream and renders the Prometheus text format     |
 
 Plugins import core as types only, and a type import leaves nothing behind when it compiles — the
 JavaScript JSR publishes never mentions core. So the core that runs is always your application's,
 whatever version a plugin was written against.
 
 The types still come from somewhere, so each plugin's `deno.json` names a core **range**,
-`^26.11.0-rc.2`: the version its tests run against, up to the next year. After core's first stable
+`^26.11.0-rc.3`: the version its tests run against, up to the next year. After core's first stable
 release only the first release of a year may break, so that range is exactly the set of cores a
 plugin stays compatible with, and your application's core satisfies it without a second copy. A
 plugin published before this named an exact core, and an application on a newer one could get a

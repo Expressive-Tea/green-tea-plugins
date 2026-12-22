@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [26.11.0-rc.3] - 2026-12-22
+
+### Changed
+
+- **Versions track core.** This release is 26.11.0-rc.3, the core it is tested against.
+- **Core range `^26.11.0-rc.3`.** The floor follows the core the tests run against.
+
 ## [26.11.0-rc.2] - 2026-11-23
 
 ### Changed
@@ -22,5 +29,6 @@
   `Retry-After`. The default `MemoryStore` sweeps expired windows on an interval and is released by
   the plugin's `onShutdown`.
 
+[26.11.0-rc.3]: https://jsr.io/@green-tea/rate-limit@26.11.0-rc.3
 [26.11.0-rc.2]: https://jsr.io/@green-tea/rate-limit@26.11.0-rc.2
 [26.9.0-beta.0]: https://jsr.io/@green-tea/rate-limit@26.9.0-beta.0

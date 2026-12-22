@@ -97,6 +97,6 @@ teacups, RPC rate and error ratio per member, mean latency per member and the sl
 routes, teapot-side refusals, boot retries and route changes. Import it in Grafana and pick the
 Prometheus data source.
 
-Successful RPCs (`mesh:rpc`), and degraded and restored tokens, are reported by core releases after
-26.11.0-rc.2. Against rc.2 those series stay empty, and an RPC failure on a teacup carries neither the
+Successful RPCs (`mesh:rpc`), and degraded and restored tokens, are reported by core 26.11.0-rc.3 and
+later. Against rc.2 those series stay empty, and an RPC failure on a teacup carries neither the
 member url nor the status, so it is counted as `side="teapot"`, `outcome="error"`.
