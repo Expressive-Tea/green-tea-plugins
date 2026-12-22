@@ -1,10 +1,10 @@
 {
   "name": "@green-tea/metrics",
-  "version": "26.11.0-rc.2",
+  "version": "26.11.0-rc.3",
   "license": "MIT",
   "exports": "./src/index.ts",
   "imports": {
-    "@green-tea/core": "npm:@green-tea/core@^26.11.0-rc.2"
+    "@green-tea/core": "npm:@green-tea/core@^26.11.0-rc.3"
   },
   "publish": {
     "include": ["src", "grafana", "README.md", "CHANGELOG.md", "deno.json"]

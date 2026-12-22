@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [26.11.0-rc.3] - 2026-12-22
+
 ### Added
 
 - **Mesh series (core #109).** In an app with mesh, the scrape carries `green_tea_mesh_rpc_total`
@@ -11,6 +13,11 @@
   `mesh:*` events. Every label is bounded by configuration. An app without mesh scrapes exactly as
   before. `MetricsSnapshot` gains `mesh`.
 - **`grafana/mesh.json`**, a Grafana dashboard for those series, published with the package.
+
+### Changed
+
+- **Versions track core.** This release is 26.11.0-rc.3, the core it is tested against.
+- **Core range `^26.11.0-rc.3`.** The floor follows the core the tests run against.
 
 ## [26.11.0-rc.2] - 2026-11-23
 
@@ -32,5 +39,6 @@
   bounded `route` rather than on the caller-controlled `name`. `prometheus` is a `TransformerFn` for
   serving `render()` from a route the application owns. Closes green-tea#68.
 
+[26.11.0-rc.3]: https://jsr.io/@green-tea/metrics@26.11.0-rc.3
 [26.11.0-rc.2]: https://jsr.io/@green-tea/metrics@26.11.0-rc.2
 [26.9.0-beta.0]: https://jsr.io/@green-tea/metrics@26.9.0-beta.0
