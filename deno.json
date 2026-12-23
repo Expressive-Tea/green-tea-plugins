@@ -1,5 +1,5 @@
 {
-  "workspace": ["./packages/env", "./packages/jwt", "./packages/metrics", "./packages/rate-limit", "./packages/typeorm"],
+  "workspace": ["./packages/env", "./packages/jwt", "./packages/metrics", "./packages/rate-limit", "./packages/typeorm", "./packages/idempotency"],
   "nodeModulesDir": "manual",
   "compilerOptions": {
     "experimentalDecorators": true,

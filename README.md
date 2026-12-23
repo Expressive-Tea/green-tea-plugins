@@ -27,13 +27,14 @@ That works under every package manager: `jsr add` writes one line to `.npmrc` an
 `npm.jsr.io`, so the import stays `@green-tea/jwt` and nothing in your code mentions JSR. A plain
 `npm i @green-tea/jwt` will **not** work — these packages are not on npmjs.org.
 
-| Package                                        | Kind     | What it does                                                                  |
-| ---------------------------------------------- | -------- | ----------------------------------------------------------------------------- |
-| [`@green-tea/env`](packages/env)               | provider | Validates the environment at boot and publishes it typed                      |
-| [`@green-tea/jwt`](packages/jwt)               | plugin   | Loads signing keys at boot and publishes a sign/verify registry               |
-| [`@green-tea/rate-limit`](packages/rate-limit) | plugin   | A per-request limiter with a branded `429` and a swept in-memory store        |
-| [`@green-tea/metrics`](packages/metrics)       | plugin   | Counts the lifecycle stream and renders the Prometheus text format            |
-| [`@green-tea/typeorm`](packages/typeorm)       | provider | A TypeORM DataSource and repositories, opened at boot and closed with the app |
+| Package                                          | Kind     | What it does                                                                  |
+| ------------------------------------------------ | -------- | ----------------------------------------------------------------------------- |
+| [`@green-tea/env`](packages/env)                 | provider | Validates the environment at boot and publishes it typed                      |
+| [`@green-tea/jwt`](packages/jwt)                 | plugin   | Loads signing keys at boot and publishes a sign/verify registry               |
+| [`@green-tea/rate-limit`](packages/rate-limit)   | plugin   | A per-request limiter with a branded `429` and a swept in-memory store        |
+| [`@green-tea/metrics`](packages/metrics)         | plugin   | Counts the lifecycle stream and renders the Prometheus text format            |
+| [`@green-tea/typeorm`](packages/typeorm)         | provider | A TypeORM DataSource and repositories, opened at boot and closed with the app |
+| [`@green-tea/idempotency`](packages/idempotency) | step     | An `Idempotency-Key` step: a retried write returns the first result           |
 
 Plugins import core as types only, and a type import leaves nothing behind when it compiles — the
 JavaScript JSR publishes never mentions core. So the core that runs is always your application's,
