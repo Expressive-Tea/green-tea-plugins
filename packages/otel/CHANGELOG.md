@@ -2,9 +2,13 @@
 
 ## [Unreleased]
 
+## [26.11.0-rc.3] - 2026-12-23
+
 ### Added
 
 - `otel({ tracer?, name? })`: turns the lifecycle stream into OpenTelemetry spans. A server span
   per request, named for its route pattern, a child span per step and a client span per mesh call.
   A W3C `traceparent` on the request makes the request span join the caller's trace. Only
   `@opentelemetry/api` is imported; the app brings the SDK and the exporter.
+
+[26.11.0-rc.3]: https://jsr.io/@green-tea/otel@26.11.0-rc.3
