@@ -8,6 +8,9 @@ import { test } from 'node:test';
 
 const ROOT = join(import.meta.dirname, '..');
 const RUNTIMES = new Set(['node', 'deno', 'bun', 'workerd']);
+// What a package hands an app: a `Plugin` for `createApp({ plugins })`, or a base class the app
+// decorates with `@Provider` or `@Step` and extends. The marketplace badges packages by it.
+const KINDS = new Set(['plugin', 'provider', 'step']);
 // The README names runtimes for people; `engines` names them for tools. This is the whole mapping.
 const README_RUNTIMES: Record<string, string> = { Node: 'node', Deno: 'deno', Bun: 'bun', 'workerd (edge)': 'workerd' };
 
@@ -16,6 +19,7 @@ interface PackageJson {
   version: string;
   private?: boolean;
   engines?: Record<string, string>;
+  greenTea?: { kind?: string };
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
@@ -81,6 +85,10 @@ for (const dir of packages) {
   // `^` stops at the next year, the only release that may break (core's versioning policy).
   test(`${dir}: JSR maps a core range whose floor is the version npm installs`, () => {
     assert.equal(deno.imports?.['@green-tea/core'], `npm:@green-tea/core@^${pkg.devDependencies?.['@green-tea/core']}`);
+  });
+
+  test(`${dir}: declares its kind`, () => {
+    assert.ok(KINDS.has(pkg.greenTea?.kind ?? ''), `greenTea.kind must be one of ${[...KINDS].join(', ')}`);
   });
 
   test(`${dir}: engines declares runtimes, and only known ones`, () => {

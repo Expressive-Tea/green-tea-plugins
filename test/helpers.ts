@@ -7,8 +7,9 @@ import { Get, Module, Route, needs } from '@green-tea/core';
  * It gives a plugin's node a consumer, which is how an application reaches it too — so a contract test
  * exercises the plugin through `createApp` and `app.fetch` rather than by calling `mount` by hand.
  * The token doubles as the mountpoint, so two probes for two instances of one plugin cannot collide.
+ * `providers` go in the same module: that is how a catalogue provider, decorated by the app, is wired.
  */
-export function probeModule(token: string, read: (value: any) => unknown) {
+export function probeModule(token: string, read: (value: any) => unknown, providers: Array<new () => unknown> = []) {
   @Route('/')
   class Probe {
     @Get('/probe')
@@ -17,7 +18,7 @@ export function probeModule(token: string, read: (value: any) => unknown) {
     }
   }
 
-  @Module({ mountpoint: `/${token}`, controllers: [Probe] })
+  @Module({ mountpoint: `/${token}`, controllers: [Probe], providers })
   class ProbeModule {}
 
   return ProbeModule;
