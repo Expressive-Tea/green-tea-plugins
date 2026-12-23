@@ -35,6 +35,7 @@ That works under every package manager: `jsr add` writes one line to `.npmrc` an
 | [`@green-tea/metrics`](packages/metrics)         | plugin   | Counts the lifecycle stream and renders the Prometheus text format            |
 | [`@green-tea/typeorm`](packages/typeorm)         | provider | A TypeORM DataSource and repositories, opened at boot and closed with the app |
 | [`@green-tea/idempotency`](packages/idempotency) | step     | An `Idempotency-Key` step: a retried write returns the first result           |
+| [`@green-tea/otel`](packages/otel)               | plugin   | Request, step and mesh-call spans for OpenTelemetry, joined by `traceparent`  |
 
 Plugins import core as types only, and a type import leaves nothing behind when it compiles — the
 JavaScript JSR publishes never mentions core. So the core that runs is always your application's,
