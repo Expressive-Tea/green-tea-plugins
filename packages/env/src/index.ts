@@ -1,4 +1,4 @@
-import type { Plugin, StandardIssue, StandardSchemaV1 } from '@green-tea/core';
+import type { StandardIssue, StandardSchemaV1 } from '@green-tea/core';
 
 /** What `env()` reads: variable name to value. `process.env`, `Deno.env.toObject()` and a workerd `env` all fit. */
 export type EnvSource = Readonly<Record<string, string | undefined>>;
@@ -11,7 +11,10 @@ export interface EnvOptions<S extends StandardSchemaV1> {
    * Node and Bun. workerd has neither at module scope, so pass `env` from `cloudflare:workers`.
    */
   source?: EnvSource;
-  /** The token handlers ask for, and the plugin's name. Default `env`. */
+  /**
+   * The token the provider returns its value under. It must match the `provides` of your
+   * `@Provider`; core fails boot naming both if they differ. Default `env`.
+   */
   provides?: string;
 }
 
@@ -53,17 +56,33 @@ function defaultSource(): EnvSource {
   );
 }
 
+/** What `envProvider()` returns: extend it, and override either method. */
+export interface EnvProvider<S extends StandardSchemaV1> {
+  /** The variables to validate. Override to read them from somewhere else, such as a secrets manager. */
+  source(): EnvSource | Promise<EnvSource>;
+  /** Validates a copy of `source()` and returns `{ [provides]: parsed }`, or throws `EnvError`. */
+  provide(): Promise<Record<string, EnvOf<S>>>;
+}
+
 /**
- * Validates the environment once, while providers boot, and publishes the parsed result.
+ * A provider base class that validates the environment once, while providers boot, and publishes
+ * the parsed result.
  *
- * Invalid configuration fails `app.boot()` and `listen()` with every failing variable listed, so a
- * missing `DATABASE_URL` is a deploy that never starts rather than a request that fails an hour
- * later. The error names variables and the schema's reasons only: a value is never echoed, because
- * the value that failed is often the secret someone pasted into the wrong variable.
+ * The package applies no decorator: you decorate the subclass in your own module, so the token, the
+ * module it lives in and any override are yours. Invalid configuration fails `app.boot()` and
+ * `listen()` with every failing variable listed, so a missing `DATABASE_URL` is a deploy that never
+ * starts rather than a request that fails an hour later. The error names variables and the schema's
+ * reasons only: a value is never echoed, because the value that failed is often the secret someone
+ * pasted into the wrong variable.
  *
  * @example
  * const schema = z.object({ PORT: z.coerce.number().default(3000), DATABASE_URL: z.url() });
- * const app = createApp({ modules: [AppModule], plugins: [env({ schema })] });
+ *
+ * ⁣@Provider({ provides: 'env' })
+ * export class Config extends envProvider({ schema }) {}
+ *
+ * ⁣@Module({ mountpoint: '/', providers: [Config], controllers: [Health] })
+ * export class AppModule {}
  *
  * @example <caption>In a handler.</caption>
  * ⁣@Get('/health')
@@ -71,25 +90,20 @@ function defaultSource(): EnvSource {
  *   return { port: config.PORT };
  * }
  */
-export function env<S extends StandardSchemaV1>(options: EnvOptions<S>): Plugin {
+export function envProvider<S extends StandardSchemaV1>(options: EnvOptions<S>): new () => EnvProvider<S> {
   const provides = options.provides ?? 'env';
 
-  return {
-    name: provides,
-    mount({ scope }) {
-      scope.add({
-        kind: 'provider',
-        name: provides,
-        needs: [],
-        provides: [provides],
-        run: async () => {
-          // A copy: the schema sees a plain object, and nothing it does reaches the real environment.
-          const result = await options.schema['~standard'].validate({ ...(options.source ?? defaultSource()) });
-          if (result.issues) throw new EnvError(result.issues);
+  return class implements EnvProvider<S> {
+    source(): EnvSource | Promise<EnvSource> {
+      return options.source ?? defaultSource();
+    }
 
-          return { [provides]: result.value };
-        },
-      });
-    },
+    async provide(): Promise<Record<string, EnvOf<S>>> {
+      // A copy: the schema sees a plain object, and nothing it does reaches the real environment.
+      const result = await options.schema['~standard'].validate({ ...(await this.source()) });
+      if (result.issues) throw new EnvError(result.issues);
+
+      return { [provides]: result.value as EnvOf<S> };
+    }
   };
 }

@@ -68,6 +68,20 @@ GitHub does not run workflows on pull requests from forks until a maintainer app
 contributor's first push may sit with no checks for a while. That is not a rejection, and it is
 worth saying so rather than letting silence read as one.
 
+## Kinds
+
+Every package declares `"greenTea": { "kind": "plugin" | "provider" | "step" }` in its
+`package.json`; `test/workspace.test.ts` enforces it and the marketplace shows it.
+
+- **plugin**: needs the bus or several nodes at once. Follows the plugin convention below.
+- **provider** / **step**: a factory (`envProvider(options)`) that returns a base class. The package
+  applies **no decorator**: core's metadata keys are module-local symbols and core is a type-only
+  import here (rule 8), so the app writes `@Provider({ provides: 'env' }) class Config extends
+envProvider({ schema }) {}` in its own module and may override any method. The factory takes a
+  `provides` option (default the conventional token) for the key it returns; a mismatch with the
+  decorator fails boot with core's own message. Rules 4–10 below apply too; `dispose()` takes the
+  place of `onShutdown`.
+
 ## The plugin convention
 
 1. A named factory export that returns a `Plugin`.
@@ -95,7 +109,7 @@ worth saying so rather than letting silence read as one.
     pins that.
 
     The second registry was dropped because it was not buying a reader anything. `npx jsr add
-    @green-tea/<name>` installs under npm, yarn, pnpm and bun via `npm.jsr.io` — one line in
+@green-tea/<name>` installs under npm, yarn, pnpm and bun via `npm.jsr.io` — one line in
     `.npmrc`, and the import specifier stays `@green-tea/<name>`; the `@jsr/` name appears only in
     the lockfile. What it cost was a tsup config per package, a dual `exports` map, and a `dist/`
     that could go stale between a merge and a release.
@@ -113,7 +127,7 @@ worth saying so rather than letting silence read as one.
 
 ## Conventions
 
-- Conventional Commits, focused on the *why*. Every commit signed off (`git commit -s`). No AI
+- Conventional Commits, focused on the _why_. Every commit signed off (`git commit -s`). No AI
   co-authoring attribution.
 - Comments carry reasoning the code cannot show. Keep them when editing.
 - Relative imports carry the `.ts` extension: Deno and JSR require it.

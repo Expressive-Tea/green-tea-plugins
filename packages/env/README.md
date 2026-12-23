@@ -13,7 +13,9 @@
 
 ---
 
-Reads the environment while providers boot, validates it with any
+A **provider** base class: you extend it and decorate the subclass with `@Provider` in your own
+module, so the token, the module and any override stay yours. It reads the environment while
+providers boot, validates it with any
 [Standard Schema](https://standardschema.dev) (zod, valibot, arktype…) and publishes the parsed
 object under `env`. A missing `DATABASE_URL` or a `PORT` that is not a number fails `app.boot()`
 and `listen()`, so a bad deploy never starts serving.
@@ -40,8 +42,8 @@ Or `deno add jsr:@green-tea/env`, or `bunx jsr add @green-tea/env`. There is no 
 ## Usage
 
 ```ts
-import { createApp, Get, needs } from '@green-tea/core';
-import { env, type EnvOf } from '@green-tea/env';
+import { Get, Module, Provider, needs } from '@green-tea/core';
+import { envProvider, type EnvOf } from '@green-tea/env';
 import { z } from 'zod';
 
 const schema = z.object({
@@ -51,7 +53,11 @@ const schema = z.object({
 });
 export type Config = EnvOf<typeof schema>;
 
-const app = createApp({ modules: [AppModule], plugins: [env({ schema })] });
+@Provider({ provides: 'env' })
+export class Config extends envProvider({ schema }) {}
+
+@Module({ mountpoint: '/', providers: [Config], controllers: [Health] })
+export class AppModule {}
 
 // in a controller
 @Get('/health')
@@ -80,9 +86,28 @@ and the boot error ends up in deploy logs.
 | ---------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | `schema`   | —                                                            | A Standard Schema. Its output is what handlers receive.                                                      |
 | `source`   | `Deno.env.toObject()` on Deno, `process.env` on Node and Bun | The variables to validate. The schema gets a copy, so it cannot change the real environment.                 |
-| `provides` | `'env'`                                                      | The token, and the plugin's name. Use two instances with different tokens to validate two groups separately. |
+| `provides` | `'env'`                                                      | The token the value is returned under. It must match your `@Provider({ provides })`; core fails boot if not. |
 
 On workerd, bindings are not in `process.env`. Pass them explicitly:
-`env({ schema, source: env })` with `import { env } from 'cloudflare:workers'`.
+`envProvider({ schema, source: env })` with `import { env } from 'cloudflare:workers'`.
+
+## Overriding
+
+Both methods are yours to override:
+
+- `source()` returns the variables to validate. Read them from a secrets manager or a file instead:
+
+  ```ts
+  @Provider({ provides: 'env' })
+  export class Config extends envProvider({ schema }) {
+    override async source() {
+      return { ...process.env, ...(await vault.read('app')) };
+    }
+  }
+  ```
+
+- `provide()` validates and returns `{ env: parsed }`. Call `super.provide()` and derive from it.
+
+Two groups validated separately are two subclasses with two tokens.
 
 `EnvError` is exported for code that wants to validate by hand and keeps the schema's `issues`.
