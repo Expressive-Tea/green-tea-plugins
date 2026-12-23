@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [26.11.0-rc.3] - 2026-12-23
+
 ### Added
 
 - `envProvider({ schema, source?, provides? })`: a provider base class. Extend it and decorate the
@@ -11,3 +13,5 @@
   value. `source()` defaults to `Deno.env.toObject()` on Deno and `process.env` on Node and Bun; on
   workerd pass `source` explicitly, or override `source()`. `provide()` can be overridden too.
   `EnvOf<typeof schema>` types the handler's argument.
+
+[26.11.0-rc.3]: https://jsr.io/@green-tea/env@26.11.0-rc.3
