@@ -29,6 +29,7 @@ That works under every package manager: `jsr add` writes one line to `.npmrc` an
 
 | Package                                        | What it does                                                           |
 | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| [`@green-tea/env`](packages/env)               | Validates the environment at boot and publishes it typed               |
 | [`@green-tea/jwt`](packages/jwt)               | Loads signing keys at boot and publishes a sign/verify registry        |
 | [`@green-tea/rate-limit`](packages/rate-limit) | A per-request limiter with a branded `429` and a swept in-memory store |
 | [`@green-tea/metrics`](packages/metrics)       | Counts the lifecycle stream and renders the Prometheus text format     |
