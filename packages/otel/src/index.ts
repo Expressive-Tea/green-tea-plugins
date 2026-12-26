@@ -126,7 +126,9 @@ export class Tracing {
   }
 
   #rpc(id: string, event: TracedEvent, payload: EventPayload): void {
-    const parent = this.#requests.get(id);
+    // Steps overlap, so a request can fail and end while a remote step still runs. That step's own span
+    // is still open then, and keeps the late call in the trace.
+    const parent = this.#requests.get(id) ?? this.#steps.get(`${id} ${payload.name}`);
     const ctx = parent ? trace.setSpan(ROOT_CONTEXT, parent) : parentOf(payload.traceId);
     const end = Date.now();
     const span = this.tracer.startSpan(

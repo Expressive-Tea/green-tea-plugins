@@ -1,6 +1,6 @@
 {
   "name": "@green-tea/env",
-  "version": "26.11.0-rc.3",
+  "version": "26.11.0-rc.4",
   "private": true,
   "description": "Validates environment variables with a Standard Schema at boot and publishes them, typed, into the green-tea graph.",
   "license": "MIT",
@@ -20,6 +20,6 @@
     "kind": "provider"
   },
   "devDependencies": {
-    "@green-tea/core": "26.11.0-rc.3"
+    "@green-tea/core": "26.11.0-rc.4"
   }
 }

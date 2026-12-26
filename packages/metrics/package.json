@@ -1,6 +1,6 @@
 {
   "name": "@green-tea/metrics",
-  "version": "26.11.0-rc.3",
+  "version": "26.11.0-rc.4",
   "private": true,
   "description": "Counts green-tea's lifecycle events and renders them in the Prometheus text format.",
   "license": "MIT",
@@ -20,6 +20,6 @@
     "kind": "plugin"
   },
   "devDependencies": {
-    "@green-tea/core": "26.11.0-rc.3"
+    "@green-tea/core": "26.11.0-rc.4"
   }
 }
