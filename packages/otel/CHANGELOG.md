@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The span of a mesh call that ends after its request stays in the request's trace. Core 26.11.0-rc.4
+  overlaps steps, so a request can fail while a remote step still runs, and that call started a trace of
+  its own.
+
 ## [26.11.0-rc.3] - 2026-12-23
 
 ### Added
