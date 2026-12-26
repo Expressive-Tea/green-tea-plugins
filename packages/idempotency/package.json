@@ -1,6 +1,6 @@
 {
   "name": "@green-tea/idempotency",
-  "version": "26.11.0-rc.3",
+  "version": "26.11.0-rc.4",
   "private": true,
   "description": "An Idempotency-Key step for green-tea: a retried write returns the stored result instead of running twice.",
   "license": "MIT",
@@ -20,6 +20,6 @@
     "kind": "step"
   },
   "devDependencies": {
-    "@green-tea/core": "26.11.0-rc.3"
+    "@green-tea/core": "26.11.0-rc.4"
   }
 }

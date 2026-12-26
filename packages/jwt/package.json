@@ -1,6 +1,6 @@
 {
   "name": "@green-tea/jwt",
-  "version": "26.11.0-rc.3",
+  "version": "26.11.0-rc.4",
   "private": true,
   "description": "Loads JWT signing keys at boot and publishes a sign/verify registry into the green-tea graph.",
   "license": "MIT",
@@ -23,6 +23,6 @@
     "jose": "^6.2.12"
   },
   "devDependencies": {
-    "@green-tea/core": "26.11.0-rc.3"
+    "@green-tea/core": "26.11.0-rc.4"
   }
 }

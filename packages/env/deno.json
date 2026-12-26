@@ -1,10 +1,10 @@
 {
   "name": "@green-tea/env",
-  "version": "26.11.0-rc.3",
+  "version": "26.11.0-rc.4",
   "license": "MIT",
   "exports": "./src/index.ts",
   "imports": {
-    "@green-tea/core": "npm:@green-tea/core@^26.11.0-rc.3"
+    "@green-tea/core": "npm:@green-tea/core@^26.11.0-rc.4"
   },
   "publish": {
     "include": ["src", "README.md", "CHANGELOG.md", "deno.json"]

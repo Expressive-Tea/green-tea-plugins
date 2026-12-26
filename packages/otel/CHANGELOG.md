@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [26.11.0-rc.4] - 2026-12-26
+
+### Changed
+
+- **Versions track core.** This release is 26.11.0-rc.4, the core it is tested against.
+- **Core range `^26.11.0-rc.4`.** The floor follows the core the tests run against.
+
 ### Fixed
 
 - The span of a mesh call that ends after its request stays in the request's trace. Core 26.11.0-rc.4
@@ -17,4 +24,5 @@
   A W3C `traceparent` on the request makes the request span join the caller's trace. Only
   `@opentelemetry/api` is imported; the app brings the SDK and the exporter.
 
+[26.11.0-rc.4]: https://jsr.io/@green-tea/otel@26.11.0-rc.4
 [26.11.0-rc.3]: https://jsr.io/@green-tea/otel@26.11.0-rc.3

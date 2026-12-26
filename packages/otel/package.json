@@ -1,6 +1,6 @@
 {
   "name": "@green-tea/otel",
-  "version": "26.11.0-rc.3",
+  "version": "26.11.0-rc.4",
   "private": true,
   "description": "Turns green-tea's lifecycle events into OpenTelemetry spans: one per request, one per step, one per mesh call.",
   "license": "MIT",
@@ -23,7 +23,7 @@
     "@opentelemetry/api": "^1.9.0"
   },
   "devDependencies": {
-    "@green-tea/core": "26.11.0-rc.3",
+    "@green-tea/core": "26.11.0-rc.4",
     "@opentelemetry/api": "~1.9.0",
     "@opentelemetry/sdk-trace-base": "^2.12.2"
   }

@@ -1,6 +1,6 @@
 {
   "name": "@green-tea/typeorm",
-  "version": "26.11.0-rc.3",
+  "version": "26.11.0-rc.4",
   "private": true,
   "description": "TypeORM DataSource and repositories as green-tea providers: initialized at boot, destroyed on close.",
   "license": "MIT",
@@ -23,7 +23,7 @@
     "typeorm": "^1.1.4"
   },
   "devDependencies": {
-    "@green-tea/core": "26.11.0-rc.3",
+    "@green-tea/core": "26.11.0-rc.4",
     "typeorm": "^1.1.4",
     "sql.js": "^1.13.0"
   }
