@@ -92,7 +92,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # The tag is a date, so the packages' own versions say whether this is a prerelease.
+          PRE=; if grep -qE '"version": "[^"]*-' packages/*/deno.json; then PRE=--prerelease; fi
           gh release create "$GITHUB_REF_NAME" \
             --title "$GITHUB_REF_NAME" \
-            --notes-file /tmp/notes.md \
-            --prerelease
+            --notes-file /tmp/notes.md $PRE
